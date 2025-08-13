@@ -1,0 +1,331 @@
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Poppins', sans-serif;
+}
+body{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	min-height: 100vh;
+	background: #010615;
+	padding:117px 17px;
+}
+.box_neon{
+	position: relative;
+	width: 300px;
+	height: 300px;
+	display:flex;
+	justify-content: center;
+	align-items: center;
+	margin: 40px;
+	transition: 0.5s;
+	background: #060c21;
+}
+.box_neon:hover{
+	height: 400px;
+}
+.box_neon .imgBxFifi{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	padding: 10px;
+	box-sizing: border-box;
+}
+.box_neon .imgBxFifi img{
+	max-width: 100%;
+	opacity: 0.1;
+	transition: 0.5s;
+}
+.box_neon:hover .imgBxFifi img{
+	opacity: 1;
+}
+.box_neon:before{
+	content:'';
+	position: absolute;
+	top: -2px;
+	left: -2px;
+	right: -2px;
+	bottom: -2px;
+	background: #fff;
+	z-index: -1;
+}
+.box_neon:after{
+	content:'';
+	position: absolute;
+	top: -2px;
+	left: -2px;
+	right: -2px;
+	bottom: -2px;
+	background: #fff;
+	z-index: -2;
+	filter: blur(40px);
+} 
+.box_neon:before, .box_neon:after{
+	background: linear-gradient(235deg,#89ff00,#010615,#00bcd4);
+}
+.box_neon:nth-child(2):before, 
+.box_neon:nth-child(2):after{
+	background: linear-gradient(235deg,#ff005e,#010615,#fbff00);
+}
+.box_neon:nth-child(3):before, 
+.box_neon:nth-child(3):after{
+	background: linear-gradient(235deg,#772aff,#010615,#2196F3);
+}
+.box_neon .content_fifi{
+	position: absolute;
+	display:flex;
+	flex-direction:column;
+	bottom:0;
+	left:10px;
+	right:10px;
+	height: 90px;
+	background: rgba(0,0,0,0.4);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	opacity: 0;
+	transition: 0.5s;
+}
+.box_neon:hover .content_fifi{
+	opacity: 1;
+	transition: 0.5s;
+}
+.box_neon .content_fifi h2{
+	font-size: 20px;
+	color: #fff;
+	font-weight: 600;
+	line-height: 20px;
+	letter-spacing: 1px;
+}
+.box_neon .content_fifi span{
+	font-size: 15px;
+	color: #fff;
+	font-weight: 300;
+	line-height: 20px;
+	letter-spacing: 2px;
+}
+.box_neon .content_fifi .btns{
+	display:flex;
+	flex-direction:row;
+	justify-content:space-between;
+}
+.box_neon .content_fifi .btns .btn-a,
+.box_neon .content_fifi .btns .btn-b{
+	text-decoration:none;font-weight:300;
+	width:50%;margin:0;padding:6px 16px;
+}
+.box_neon:hover .content_fifi .btns .btn-a{
+	background: #00bcd4;
+	color: #010615;
+}
+.box_neon:hover .content_fifi .btns .btn-b{
+	background: #fd2928;
+	color: #fff;
+}
+
+
+.navbar{
+	z-index:1;
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:80px;
+	padding:0 0 0 100px;
+	box-sizing:border-box;
+	transition:0.5s;
+}
+.navbar.hide{
+	transform:translateY(-100%);transition:0.6s;
+}
+.navbar .channel{
+	position:relative;
+}
+.navbar ul{
+	margin:0;padding:0;
+	display:flex;float:right;
+	background:rgba(0,0,0,0.5);
+}
+.navbar ul li{
+	list-style:none;
+	line-height:80px;
+	text-align:center;
+}
+.navbar ul li a{
+	display:block;
+	padding:0 30px;
+	text-decoration:none;
+	color:#fff;
+	text-transform:uppercase;
+	font-weight:bold;
+	font-size:17px;
+}
+.navbar ul li a.active,
+.navbar ul li a:hover{
+	background:#fd2928;
+	color:#fff;
+}
+.navbar .channel img{
+	width:66px;height:66px;
+}
+
+/*
+@property --a{
+			syntax: '<angle>';
+			inherits:false;
+			initial-value:0deg;
+		}
+		.box{
+			position:relative;
+			width:400px;
+			min-height:400px;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			background:repeating-conic-gradient(from var(--a),#01dbc2 0%, #01dbc2 10%, transparent 10%, transparent 50%);
+			animation:animate 6s linear infinite;
+		}
+		@keyframes animate{
+			0%{
+				--a: 0deg;
+			}
+			100%{
+				--a: 360deg;
+			}
+		}
+		.box::before{
+			content:'';
+			position:absolute;
+			width:100%;
+			height:100%;
+			background:repeating-conic-gradient(from var(--a),#01dbc2 0%, #01dbc2 10%, transparent 10%, transparent 50%);
+			animation:animate 6s linear infinite;
+			aimation-delay:-1.5s;
+		}
+		.box::after{
+			content:'';
+			position:absolute;
+			inset:2px;
+			border:20px solid #222;
+			background:#303030;
+		}
+		form{
+			position:relative;
+			z-index:1000;
+		}
+		form h2{
+			color:#fff;
+			font-weight:500;
+			margin-bottom:20px;
+			padding-top:60px;
+			width:100%;
+			text-align:center;
+			letter-spacing:0.1em;
+			text-transform:uppercase;
+		}
+		.inputBx{
+			position:relative;
+			margin-bottom:40px;
+			width:240px;
+		}
+		.inputBx span{
+			position:absolute;
+			inset:-2px;
+			background:#f00;
+			z-index:1;
+		}
+		.inputBx span::before{
+			content:'';
+			position:absolute;
+			inset:-2px;
+			background:repeating-conic-gradient(from var(--a),#01dbc2 0%, #01dbc2 10%, transparent 10%, transparent 50%);
+			animation:animate 6s linear infinite;
+			box-shadow:0 0 0 2px #000;
+		}
+		.inputBx:nth-child(2) span::before{
+			animation-delay:-1.5s;
+		}
+		.inputBx span::after{
+			content:'';
+			position:absolute;
+			inset:0;
+			background:#292929;
+		}
+		.inputBx input{
+			position:relative;
+			z-index:100000;
+			outline:none;
+			border:none;
+			width:100%;
+			padding:8px 14px;
+			background:transparent;
+			color:#fff;
+			text-transform:uppercase;
+			letter-spacing:0.1em;
+		}
+		.inputBx input::placeholder{
+			color:#fff;
+			opacity:0.5;
+		}
+		.inputBx input[type="submit"]{
+			background:#01dbc2;
+			cursor:pointer;
+			box-shadow:0 0 0 4px #01dbc2;
+			width:100%;
+			font-weight:500;
+			color:#292929;
+			filter:drop-shadow(0 0 15px #01dbc2);
+		}
+		.group{
+			position:relative;
+			top:-10px;
+			padding-bottom:60px;
+			display:flex;
+			justify-content:space-between;
+		}
+		.group a{
+			text-decoration:none;
+			color:#fff;
+			text-transform:uppercase;
+			letter-spacing:0.1em;
+			font-size:0.75em;
+		}
+		.group a:hover,
+		.group a:nth-child(2){
+			color:#01dbc2;
+			filter:drop-shadow(0 0 5px #01dbc2);
+		}
+
+<div class="box">
+	<form>
+		<h2>Login</h2>
+		
+		<div class="inputBx">
+			<span></span>
+			<input type="text" placeholder=" u s e r n a m e" />
+		</div>
+		
+		<div class="inputBx">
+			<span></span>
+			<input type="password" placeholder=" u s e r n a m e" />
+		</div>
+		
+		<div class="inputBx">
+			<span></span>
+			<input type="submit" placeholder=" signin " />
+		</div>
+		
+		<div class="group">
+			<a href="#">forget password</a>
+			<a href="#">signup</a>
+		</div>
+		
+	</form>
+</div>
+*/
